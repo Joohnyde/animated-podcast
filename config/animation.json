@@ -1,0 +1,12 @@
+{
+  "talkBobPixels": 3,
+  "laughBobPixels": 6,
+  "emphasisPixels": 6,
+  "maxTiltDegrees": 2,
+  "activeScale": 1.025,
+  "idlePixels": 1,
+  "blinkPeriodSec": 4.6,
+  "blinkDurationSec": 0.14,
+  "emotionEnabled": true,
+  "laughterEnabled": true
+}

@@ -1,0 +1,6 @@
+{
+  "minShotSec": 3.8,
+  "switchDelaySec": 0.75,
+  "overlapDelaySec": 0.5,
+  "stepSec": 0.1
+}

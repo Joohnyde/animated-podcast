@@ -1,0 +1,38 @@
+{
+  "$ref": "#/definitions/shot",
+  "definitions": {
+    "shot": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "scene": {
+          "type": "string",
+          "enum": [
+            "WIDE",
+            "PAIR_12",
+            "PAIR_23",
+            "PAIR_34",
+            "SOLO_1",
+            "SOLO_2",
+            "SOLO_3",
+            "SOLO_4"
+          ]
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "scene"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

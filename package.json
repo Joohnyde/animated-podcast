@@ -1,0 +1,40 @@
+{
+  "name": "animated-podcast",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup:check": "node scripts/cli.mjs setup:check",
+    "assets:validate": "node scripts/cli.mjs assets:validate",
+    "demo": "node scripts/cli.mjs demo",
+    "analyze": "node scripts/cli.mjs analyze",
+    "preview": "node scripts/cli.mjs preview",
+    "render:sample": "node scripts/cli.mjs render:sample",
+    "render": "node scripts/cli.mjs render",
+    "models:download": "node scripts/cli.mjs models:download",
+    "test": "node --import tsx --test tests/*.test.ts && tsc --noEmit",
+    "test:python": "node scripts/cli.mjs test:python",
+    "test:smoke": "node scripts/cli.mjs smoke",
+    "preview:layout": "node scripts/cli.mjs preview:layout"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.539",
+    "@remotion/cli": "4.0.539",
+    "@remotion/renderer": "4.0.539",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.539",
+    "zod": "3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "22.13.10",
+    "@types/react": "19.0.10",
+    "@types/react-dom": "19.0.4",
+    "tsx": "4.19.3",
+    "typescript": "5.8.2",
+    "zod-to-json-schema": "3.24.5"
+  }
+}

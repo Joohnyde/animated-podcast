@@ -1,0 +1,14 @@
+node_modules/
+.venv*/
+models/*
+!models/.gitkeep
+public/sessions/*
+!public/sessions/.gitkeep
+public/assets/*
+!public/assets/.gitkeep
+public/generated/
+data/*
+!data/.gitkeep
+output/*
+!output/.gitkeep
+__pycache__/

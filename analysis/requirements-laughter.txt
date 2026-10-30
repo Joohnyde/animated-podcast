@@ -1,0 +1,4 @@
+-r requirements.txt
+tensorflow==2.18.0
+tensorflow-hub==0.16.1
+tf-keras==2.18.0

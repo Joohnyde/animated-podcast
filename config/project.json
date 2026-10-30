@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 3,
+  "defaultSession": "day01-session01",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "rhubarb": "tools/rhubarb/rhubarb.exe",
+  "ffmpeg": "ffmpeg",
+  "ffprobe": "ffprobe",
+  "speakers": {
+    "p1": {
+      "name": "Speaker 1",
+      "audio": "speaker1.wav",
+      "offsetMs": 0,
+      "gainDb": 0,
+      "canvas": {
+        "width": 1122,
+        "height": 1402
+      },
+      "base": "assets/avatars/p1/base.png",
+      "head": null,
+      "body": null,
+      "faceMask": null,
+      "headPivot": {
+        "x": 561,
+        "y": 600
+      },
+      "face": {
+        "mouth": {
+          "x": 0,
+          "y": 0,
+          "width": 1122,
+          "height": 1402,
+          "sprites": {
+            "A": "assets/avatars/p1/mouth/A.png",
+            "B": "assets/avatars/p1/mouth/B.png",
+            "C": "assets/avatars/p1/mouth/C.png",
+            "D": "assets/avatars/p1/mouth/D.png",
+            "E": "assets/avatars/p1/mouth/E.png",
+            "F": "assets/avatars/p1/mouth/F.png",
+            "G": "assets/avatars/p1/mouth/G.png",
+            "H": "assets/avatars/p1/mouth/H.png",
+            "smile": "assets/avatars/p1/mouth/smile.png",
+            "laugh": "assets/avatars/p1/mouth/laugh.png",
+            "X": "assets/avatars/p1/mouth/X.png"
+          }
+        },
+        "eyes": {
+          "x": 0,
+          "y": 0,
+          "width": 1122,
+          "height": 1402,
+          "sprites": {
+            "normal": "assets/avatars/p1/eyes/normal.png",
+            "closed": "assets/avatars/p1/eyes/closed.png",
+            "half": "assets/avatars/p1/eyes/half.png",
+            "happy": "assets/avatars/p1/eyes/happy.png",
+            "wide": "assets/avatars/p1/eyes/wide.png"
+          }
+        },
+        "eyebrows": {
+          "x": 0,
+          "y": 0,
+          "width": 1122,
+          "height": 1402,
+          "sprites": {
+            "normal": "assets/avatars/p1/eyebrows/normal.png",
+            "raised": "assets/avatars/p1/eyebrows/raised.png",
+            "one_raised": "assets/avatars/p1/eyebrows/one_raised.png",
+            "furrowed": "assets/avatars/p1/eyebrows/furrowed.png",
+            "relaxed": "assets/avatars/p1/eyebrows/relaxed.png"
+          }
+        }
+      }
+    },
+    "p2": {
+      "name": "Speaker 2",
+      "audio": "speaker2.wav",
+      "offsetMs": 0,
+      "gainDb": 0,
+      "canvas": {
+        "width": 1122,
+        "height": 1402
+      },
+      "base": "assets/avatars/p2/base.png",
+      "head": null,
+      "body": null,
+      "faceMask": null,
+      "headPivot": {
+        "x": 561,
+        "y": 600
+      },
+      "face": {
+        "mouth": {
+          "x": 0,
+          "y": 0,
+          "width": 1122,
+          "height": 1402,
+          "sprites": {
+            "A": "assets/avatars/p2/mouth/A.png",
+            "B": "assets/avatars/p2/mouth/B.png",
+            "C": "assets/avatars/p2/mouth/C.png",
+            "D": "assets/avatars/p2/mouth/D.png",
+            "E": "assets/avatars/p2/mouth/E.png",
+            "F": "assets/avatars/p2/mouth/F.png",
+            "G": "assets/avatars/p2/mouth/G.png",
+            "H": "assets/avatars/p2/mouth/H.png",
+            "smile": "assets/avatars/p2/mouth/smile.png",
+            "laugh": "assets/avatars/p2/mouth/laugh.png",
+            "X": "assets/avatars/p2/mouth/X.png"
+          }
+        },
+        "eyes": {
+          "x": 0,
+          "y": 0,
+          "width": 1122,
+          "height": 1402,
+          "sprites": {
+            "normal": "assets/avatars/p2/eyes/normal.png",
+            "closed": "assets/avatars/p2/eyes/closed.png",
+            "half": "assets/avatars/p2/eyes/half.png",
+            "happy": "assets/avatars/p2/eyes/happy.png",
+            "wide": "assets/avatars/p2/eyes/wide.png"
+          }
+        },
+        "eyebrows": {
+          "x": 0,
+          "y": 0,
+          "width": 1122,
+          "height": 1402,
+          "sprites": {
+            "normal": "assets/avatars/p2/eyebrows/normal.png",
+            "raised": "assets/avatars/p2/eyebrows/raised.png",
+            "one_raised": "assets/avatars/p2/eyebrows/one_raised.png",
+            "furrowed": "assets/avatars/p2/eyebrows/furrowed.png",
+            "relaxed": "assets/avatars/p2/eyebrows/relaxed.png"
+          }
+        }
+      }
+    },
+    "p3": {
+      "name": "Speaker 3",
+      "audio": "speaker3.wav",
+      "offsetMs": 0,
+      "gainDb": 0,
+      "canvas": {
+        "width": 1122,
+        "height": 1402
+      },
+      "base": "assets/avatars/p3/base.png",
+      "head": null,
+      "body": null,
+      "faceMask": null,
+      "headPivot": {
+        "x": 561,
+        "y": 600
+      },
+      "face": {
+        "mouth": {
+          "x": 0,
+          "y": 0,
+          "width": 1122,
+          "height": 1402,
+          "sprites": {
+            "A": "assets/avatars/p3/mouth/A.png",
+            "B": "assets/avatars/p3/mouth/B.png",
+            "C": "assets/avatars/p3/mouth/C.png",
+            "D": "assets/avatars/p3/mouth/D.png",
+            "E": "assets/avatars/p3/mouth/E.png",
+            "F": "assets/avatars/p3/mouth/F.png",
+            "G": "assets/avatars/p3/mouth/G.png",
+            "H": "assets/avatars/p3/mouth/H.png",
+            "smile": "assets/avatars/p3/mouth/smile.png",
+            "laugh": "assets/avatars/p3/mouth/laugh.png",
+            "X": "assets/avatars/p3/mouth/X.png"
+          }
+        },
+        "eyes": {
+          "x": 0,
+          "y": 0,
+          "width": 1122,
+          "height": 1402,
+          "sprites": {
+            "normal": "assets/avatars/p3/eyes/normal.png",
+            "closed": "assets/avatars/p3/eyes/closed.png",
+            "half": "assets/avatars/p3/eyes/half.png",
+            "happy": "assets/avatars/p3/eyes/happy.png",
+            "wide": "assets/avatars/p3/eyes/wide.png"
+          }
+        },
+        "eyebrows": {
+          "x": 0,
+          "y": 0,
+          "width": 1122,
+          "height": 1402,
+          "sprites": {
+            "normal": "assets/avatars/p3/eyebrows/normal.png",
+            "raised": "assets/avatars/p3/eyebrows/raised.png",
+            "one_raised": "assets/avatars/p3/eyebrows/one_raised.png",
+            "furrowed": "assets/avatars/p3/eyebrows/furrowed.png",
+            "relaxed": "assets/avatars/p3/eyebrows/relaxed.png"
+          }
+        }
+      }
+    },
+    "p4": {
+      "name": "Speaker 4",
+      "audio": "speaker4.wav",
+      "offsetMs": 0,
+      "gainDb": 0,
+      "canvas": {
+        "width": 1122,
+        "height": 1402
+      },
+      "base": "assets/avatars/p4/base.png",
+      "head": null,
+      "body": null,
+      "faceMask": null,
+      "headPivot": {
+        "x": 561,
+        "y": 600
+      },
+      "face": {
+        "mouth": {
+          "x": 0,
+          "y": 0,
+          "width": 1122,
+          "height": 1402,
+          "sprites": {
+            "A": "assets/avatars/p4/mouth/A.png",
+            "B": "assets/avatars/p4/mouth/B.png",
+            "C": "assets/avatars/p4/mouth/C.png",
+            "D": "assets/avatars/p4/mouth/D.png",
+            "E": "assets/avatars/p4/mouth/E.png",
+            "F": "assets/avatars/p4/mouth/F.png",
+            "G": "assets/avatars/p4/mouth/G.png",
+            "H": "assets/avatars/p4/mouth/H.png",
+            "smile": "assets/avatars/p4/mouth/smile.png",
+            "laugh": "assets/avatars/p4/mouth/laugh.png",
+            "X": "assets/avatars/p4/mouth/X.png"
+          }
+        },
+        "eyes": {
+          "x": 0,
+          "y": 0,
+          "width": 1122,
+          "height": 1402,
+          "sprites": {
+            "normal": "assets/avatars/p4/eyes/normal.png",
+            "closed": "assets/avatars/p4/eyes/closed.png",
+            "half": "assets/avatars/p4/eyes/half.png",
+            "happy": "assets/avatars/p4/eyes/happy.png",
+            "wide": "assets/avatars/p4/eyes/wide.png"
+          }
+        },
+        "eyebrows": {
+          "x": 0,
+          "y": 0,
+          "width": 1122,
+          "height": 1402,
+          "sprites": {
+            "normal": "assets/avatars/p4/eyebrows/normal.png",
+            "raised": "assets/avatars/p4/eyebrows/raised.png",
+            "one_raised": "assets/avatars/p4/eyebrows/one_raised.png",
+            "furrowed": "assets/avatars/p4/eyebrows/furrowed.png",
+            "relaxed": "assets/avatars/p4/eyebrows/relaxed.png"
+          }
+        }
+      }
+    }
+  },
+  "audio": {
+    "masterGainDb": -6,
+    "limiter": true
+  },
+  "analysis": {
+    "chunkSec": 60,
+    "overlapSec": 1,
+    "vad": {
+      "engine": "silero",
+      "threshold": 0.5,
+      "minSpeechMs": 150,
+      "minSilenceMs": 180
+    },
+    "bleed": {
+      "enabled": false,
+      "relativeDb": -22
+    },
+    "emphasis": {
+      "enabled": true,
+      "ratio": 1.8,
+      "cooldownSec": 3
+    },
+    "emotion": {
+      "enabled": true,
+      "modelPath": "models/emotion2vec_plus_large",
+      "threshold": 0.8,
+      "windowSec": 4,
+      "minSpeechFraction": 0.6
+    },
+    "laughter": {
+      "enabled": true,
+      "modelPath": "models/yamnet",
+      "threshold": 0.5,
+      "releaseThreshold": 0.3,
+      "minDurationSec": 0.5,
+      "mergeGapSec": 0.35
+    }
+  },
+  "render": {
+    "chunkSec": 120,
+    "concurrency": 2,
+    "crf": 18,
+    "scale": 1
+  },
+  "set": {
+    "background": {
+      "path": "assets/background.png",
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 1080,
+      "flipX": false,
+      "fit": "cover"
+    },
+    "chairs": {
+      "path": "assets/chair.png",
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 1080,
+      "fit": "contain"
+    },
+    "avatars": {
+      "p1": {
+        "x": -231,
+        "y": -620,
+        "scale": 0.23172905525846701,
+        "flipX": false,
+        "zIndex": 10
+      },
+      "p2": {
+        "x": 197,
+        "y": -620,
+        "scale": 0.23172905525846701,
+        "flipX": false,
+        "zIndex": 10
+      },
+      "p3": {
+        "x": 654,
+        "y": -604,
+        "scale": 0.23172905525846701,
+        "flipX": false,
+        "zIndex": 10
+      },
+      "p4": {
+        "x": 1114,
+        "y": -607,
+        "scale": 0.23172905525846701,
+        "flipX": false,
+        "zIndex": 10
+      }
+    },
+    "table": {
+      "path": "assets/table.png",
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 1080,
+      "flipX": false,
+      "fit": "contain"
+    }
+  },
+  "camera": {
+    "maxZoom": 4,
+    "clampToSet": true,
+    "transitionSec": 0.65
+  },
+  "cameras": {
+    "WIDE": {
+      "centerX": 960,
+      "centerY": 540,
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "PAIR_12": {
+      "centerX": 562.5,
+      "centerY": 595,
+      "zoom": 2.2,
+      "panX": 0,
+      "panY": 0
+    },
+    "PAIR_23": {
+      "centerX": 990,
+      "centerY": 595,
+      "zoom": 2.2,
+      "panX": 0,
+      "panY": 0
+    },
+    "PAIR_34": {
+      "centerX": 1445,
+      "centerY": 595,
+      "zoom": 2.2,
+      "panX": 0,
+      "panY": 0
+    },
+    "SOLO_1": {
+      "centerX": 360,
+      "centerY": 610,
+      "zoom": 3.2,
+      "panX": 0,
+      "panY": 0
+    },
+    "SOLO_2": {
+      "centerX": 765,
+      "centerY": 610,
+      "zoom": 3.2,
+      "panX": 0,
+      "panY": 0
+    },
+    "SOLO_3": {
+      "centerX": 1215,
+      "centerY": 610,
+      "zoom": 3.2,
+      "panX": 0,
+      "panY": 0
+    },
+    "SOLO_4": {
+      "centerX": 1605,
+      "centerY": 612,
+      "zoom": 3.2,
+      "panX": 0,
+      "panY": 0
+    }
+  }
+}

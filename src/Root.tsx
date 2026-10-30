@@ -1,0 +1,4 @@
+import React from 'react';import {Composition,registerRoot} from 'remotion';import {z} from 'zod';import {Podcast} from './Podcast';import preview from './preview-props.json';import {type Props} from './model';
+const schema=z.object({project:z.any(),animation:z.any(),timeline:z.any(),startSec:z.number().min(0),durationSec:z.number().positive(),mixPath:z.string(),forcedScene:z.enum(['AUTO','PAIR_12','PAIR_23','PAIR_34','WIDE','SOLO_1','SOLO_2','SOLO_3','SOLO_4']),debug:z.boolean()});
+const Root=()=> <Composition id="Podcast" component={Podcast} schema={schema} defaultProps={preview as unknown as Props} width={1920} height={1080} fps={30} durationInFrames={300} calculateMetadata={({props}:{props:Props})=>({width:props.project.width,height:props.project.height,fps:props.project.fps,durationInFrames:Math.max(1,Math.ceil(props.durationSec*props.project.fps))})}/>;
+registerRoot(Root);

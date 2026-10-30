@@ -1,0 +1,54 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> animated-podcast@1.2.0 test
+> node --import tsx --test tests/*.test.ts && tsc --noEmit
+
+✔ all camera presets scale face distances equally on X and Y (1.304705ms)
+✔ unclamped focal point maps exactly to frame center plus pan (0.98626ms)
+✔ zoom cap and edge clamp prevent overshoot and blank borders (0.295436ms)
+✔ wide view is identity, no seam or split (0.24272ms)
+✔ smooth camera move starts at prior pose and settles at target (0.541041ms)
+✔ interrupted camera transition starts from its exact in-flight position (0.387199ms)
+✔ camera does not depend on frame evaluation order (0.396092ms)
+✔ nonzero preview and chunk start preserve in-flight camera (0.503126ms)
+✔ zero-duration transitions and forced preview select exact target (0.383804ms)
+✔ old diagonal overrides normalize to wide (1.807221ms)
+✔ config rejects missing avatars or invalid zoom (4.218254ms)
+✔ reject legacy repeated chair layout and accept a single full-canvas plate (2.564074ms)
+✔ default solo focal points remain centered with edge clamp enabled (0.370225ms)
+✔ director mask 0000 (1.384981ms)
+✔ director mask 0001 (0.133673ms)
+✔ director mask 0010 (0.164057ms)
+✔ director mask 0011 (0.137028ms)
+✔ director mask 0100 (0.109228ms)
+✔ director mask 0101 (0.131831ms)
+✔ director mask 0110 (0.097931ms)
+✔ director mask 0111 (0.135756ms)
+✔ director mask 1000 (0.169645ms)
+✔ director mask 1001 (0.238074ms)
+✔ director mask 1010 (0.111471ms)
+✔ director mask 1011 (0.153441ms)
+✔ director mask 1100 (0.084312ms)
+✔ director mask 1101 (0.117009ms)
+✔ director mask 1110 (0.078062ms)
+✔ director mask 1111 (0.103109ms)
+✔ half-open binary lookup boundaries (0.206027ms)
+✔ short overlap does not cut; sustained overlap does (1.122282ms)
+✔ silence holds current solo (0.52577ms)
+✔ single speaker selects solo without old monologue threshold (0.615188ms)
+✔ manual expression survives emotion disable; speech mouth stays authoritative (0.599696ms)
+✔ laughter restores phoneme at end and does not animate neighbors (0.334503ms)
+✔ deterministic frame and nonzero-window invariance (1.381456ms)
+✔ sprite fallback never blanks optional G/H/X (0.194672ms)
+✔ manual overrides remove events, split speech and replace camera interval (2.909904ms)
+✔ reject invalid event ranges, unordered cues and shot gaps (1.957307ms)
+✔ one set contains all four avatars behind one table (0.439254ms)
+✔ middle neighbors pan to PAIR_23 and third speaker widens (0.625043ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 274.473784

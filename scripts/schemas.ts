@@ -1,0 +1,2 @@
+import {zodToJsonSchema} from 'zod-to-json-schema';import fs from 'node:fs';import {timelineSchema,overridesSchema,eventSchema,shotSchema} from '../src/model';import {projectSchema,animationSchema,directorSchema} from '../src/config-schema';
+for(const [name,schema] of Object.entries({timeline:timelineSchema,overrides:overridesSchema,event:eventSchema,shot:shotSchema,project:projectSchema,animation:animationSchema,director:directorSchema}))fs.writeFileSync(`schemas/${name}.schema.json`,JSON.stringify(zodToJsonSchema(schema,name),null,2)+'\n');

@@ -1,0 +1,621 @@
+{
+  "$ref": "#/definitions/project",
+  "definitions": {
+    "project": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "const": 3
+        },
+        "defaultSession": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "fps": {
+          "type": "number",
+          "enum": [
+            24,
+            25,
+            30,
+            60
+          ]
+        },
+        "width": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "rhubarb": {
+          "type": "string"
+        },
+        "ffmpeg": {
+          "type": "string"
+        },
+        "ffprobe": {
+          "type": "string"
+        },
+        "speakers": {
+          "type": "object",
+          "properties": {
+            "p1": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "audio": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "offsetMs": {
+                  "type": "number"
+                },
+                "gainDb": {
+                  "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/offsetMs"
+                },
+                "canvas": {
+                  "type": "object",
+                  "properties": {
+                    "width": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "height": {
+                      "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/canvas/properties/width"
+                    }
+                  },
+                  "required": [
+                    "width",
+                    "height"
+                  ],
+                  "additionalProperties": false
+                },
+                "base": {
+                  "type": "string"
+                },
+                "head": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "body": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "faceMask": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "headPivot": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/offsetMs"
+                    },
+                    "y": {
+                      "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/offsetMs"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "additionalProperties": false
+                },
+                "face": {
+                  "type": "object",
+                  "properties": {
+                    "eyes": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/offsetMs"
+                        },
+                        "y": {
+                          "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/offsetMs"
+                        },
+                        "width": {
+                          "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/canvas/properties/width"
+                        },
+                        "height": {
+                          "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/canvas/properties/width"
+                        },
+                        "sprites": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "width",
+                        "height",
+                        "sprites"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "eyebrows": {
+                      "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/face/properties/eyes"
+                    },
+                    "mouth": {
+                      "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/face/properties/eyes"
+                    }
+                  },
+                  "required": [
+                    "eyes",
+                    "eyebrows",
+                    "mouth"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "name",
+                "audio",
+                "offsetMs",
+                "gainDb",
+                "canvas",
+                "base",
+                "head",
+                "body",
+                "faceMask",
+                "headPivot",
+                "face"
+              ],
+              "additionalProperties": false
+            },
+            "p2": {
+              "$ref": "#/definitions/project/properties/speakers/properties/p1"
+            },
+            "p3": {
+              "$ref": "#/definitions/project/properties/speakers/properties/p1"
+            },
+            "p4": {
+              "$ref": "#/definitions/project/properties/speakers/properties/p1"
+            }
+          },
+          "required": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ],
+          "additionalProperties": false
+        },
+        "set": {
+          "type": "object",
+          "properties": {
+            "background": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "x": {
+                  "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/offsetMs"
+                },
+                "y": {
+                  "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/offsetMs"
+                },
+                "width": {
+                  "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/canvas/properties/width"
+                },
+                "height": {
+                  "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/canvas/properties/width"
+                },
+                "flipX": {
+                  "type": "boolean"
+                },
+                "fit": {
+                  "type": "string",
+                  "enum": [
+                    "cover",
+                    "contain",
+                    "fill"
+                  ]
+                }
+              },
+              "required": [
+                "path",
+                "x",
+                "y",
+                "width",
+                "height"
+              ],
+              "additionalProperties": false
+            },
+            "chairs": {
+              "$ref": "#/definitions/project/properties/set/properties/background"
+            },
+            "avatars": {
+              "type": "object",
+              "properties": {
+                "p1": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/offsetMs"
+                    },
+                    "y": {
+                      "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/offsetMs"
+                    },
+                    "scale": {
+                      "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/canvas/properties/width"
+                    },
+                    "flipX": {
+                      "type": "boolean"
+                    },
+                    "zIndex": {
+                      "type": "integer",
+                      "minimum": 3,
+                      "maximum": 99
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "scale",
+                    "flipX",
+                    "zIndex"
+                  ],
+                  "additionalProperties": false
+                },
+                "p2": {
+                  "$ref": "#/definitions/project/properties/set/properties/avatars/properties/p1"
+                },
+                "p3": {
+                  "$ref": "#/definitions/project/properties/set/properties/avatars/properties/p1"
+                },
+                "p4": {
+                  "$ref": "#/definitions/project/properties/set/properties/avatars/properties/p1"
+                }
+              },
+              "required": [
+                "p1",
+                "p2",
+                "p3",
+                "p4"
+              ],
+              "additionalProperties": false
+            },
+            "table": {
+              "$ref": "#/definitions/project/properties/set/properties/background"
+            }
+          },
+          "required": [
+            "background",
+            "chairs",
+            "avatars",
+            "table"
+          ],
+          "additionalProperties": false
+        },
+        "camera": {
+          "type": "object",
+          "properties": {
+            "maxZoom": {
+              "type": "number",
+              "minimum": 1
+            },
+            "clampToSet": {
+              "type": "boolean"
+            },
+            "transitionSec": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            }
+          },
+          "required": [
+            "maxZoom",
+            "clampToSet",
+            "transitionSec"
+          ],
+          "additionalProperties": false
+        },
+        "cameras": {
+          "type": "object",
+          "properties": {
+            "WIDE": {
+              "type": "object",
+              "properties": {
+                "centerX": {
+                  "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/offsetMs"
+                },
+                "centerY": {
+                  "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/offsetMs"
+                },
+                "zoom": {
+                  "type": "number",
+                  "minimum": 1
+                },
+                "panX": {
+                  "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/offsetMs"
+                },
+                "panY": {
+                  "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/offsetMs"
+                }
+              },
+              "required": [
+                "centerX",
+                "centerY",
+                "zoom",
+                "panX",
+                "panY"
+              ],
+              "additionalProperties": false
+            },
+            "PAIR_12": {
+              "$ref": "#/definitions/project/properties/cameras/properties/WIDE"
+            },
+            "PAIR_23": {
+              "$ref": "#/definitions/project/properties/cameras/properties/WIDE"
+            },
+            "PAIR_34": {
+              "$ref": "#/definitions/project/properties/cameras/properties/WIDE"
+            },
+            "SOLO_1": {
+              "$ref": "#/definitions/project/properties/cameras/properties/WIDE"
+            },
+            "SOLO_2": {
+              "$ref": "#/definitions/project/properties/cameras/properties/WIDE"
+            },
+            "SOLO_3": {
+              "$ref": "#/definitions/project/properties/cameras/properties/WIDE"
+            },
+            "SOLO_4": {
+              "$ref": "#/definitions/project/properties/cameras/properties/WIDE"
+            }
+          },
+          "required": [
+            "WIDE",
+            "PAIR_12",
+            "PAIR_23",
+            "PAIR_34",
+            "SOLO_1",
+            "SOLO_2",
+            "SOLO_3",
+            "SOLO_4"
+          ],
+          "additionalProperties": false
+        },
+        "audio": {
+          "type": "object",
+          "properties": {
+            "masterGainDb": {
+              "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/offsetMs"
+            },
+            "limiter": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "masterGainDb",
+            "limiter"
+          ],
+          "additionalProperties": false
+        },
+        "analysis": {
+          "type": "object",
+          "properties": {
+            "chunkSec": {
+              "type": "number",
+              "minimum": 10
+            },
+            "overlapSec": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "vad": {
+              "type": "object",
+              "properties": {
+                "engine": {
+                  "type": "string",
+                  "enum": [
+                    "silero",
+                    "energy"
+                  ]
+                },
+                "threshold": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "minSpeechMs": {
+                  "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/canvas/properties/width"
+                },
+                "minSilenceMs": {
+                  "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/canvas/properties/width"
+                }
+              },
+              "required": [
+                "engine",
+                "threshold",
+                "minSpeechMs",
+                "minSilenceMs"
+              ],
+              "additionalProperties": false
+            },
+            "bleed": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "relativeDb": {
+                  "type": "number",
+                  "maximum": 0
+                }
+              },
+              "required": [
+                "enabled",
+                "relativeDb"
+              ],
+              "additionalProperties": false
+            },
+            "emphasis": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "ratio": {
+                  "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/canvas/properties/width"
+                },
+                "cooldownSec": {
+                  "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/canvas/properties/width"
+                }
+              },
+              "required": [
+                "enabled",
+                "ratio",
+                "cooldownSec"
+              ],
+              "additionalProperties": false
+            },
+            "emotion": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "modelPath": {
+                  "type": "string"
+                },
+                "threshold": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "windowSec": {
+                  "type": "number",
+                  "minimum": 2
+                },
+                "minSpeechFraction": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "enabled",
+                "modelPath",
+                "threshold",
+                "windowSec",
+                "minSpeechFraction"
+              ],
+              "additionalProperties": false
+            },
+            "laughter": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "modelPath": {
+                  "type": "string"
+                },
+                "threshold": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "releaseThreshold": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "minDurationSec": {
+                  "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/canvas/properties/width"
+                },
+                "mergeGapSec": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "enabled",
+                "modelPath",
+                "threshold",
+                "releaseThreshold",
+                "minDurationSec",
+                "mergeGapSec"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "chunkSec",
+            "overlapSec",
+            "vad",
+            "bleed",
+            "emphasis",
+            "emotion",
+            "laughter"
+          ],
+          "additionalProperties": false
+        },
+        "render": {
+          "type": "object",
+          "properties": {
+            "chunkSec": {
+              "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/canvas/properties/width"
+            },
+            "concurrency": {
+              "type": "integer",
+              "exclusiveMinimum": 0
+            },
+            "crf": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 51
+            },
+            "scale": {
+              "$ref": "#/definitions/project/properties/speakers/properties/p1/properties/canvas/properties/width"
+            }
+          },
+          "required": [
+            "chunkSec",
+            "concurrency",
+            "crf",
+            "scale"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "defaultSession",
+        "fps",
+        "width",
+        "height",
+        "rhubarb",
+        "ffmpeg",
+        "ffprobe",
+        "speakers",
+        "set",
+        "camera",
+        "cameras",
+        "audio",
+        "analysis",
+        "render"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 3,
+  "defaultSession": "demo",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "rhubarb": "tools/rhubarb/rhubarb.exe",
+  "ffmpeg": "ffmpeg",
+  "ffprobe": "ffprobe",
+  "speakers": {
+    "p1": {
+      "name": "Speaker 1",
+      "audio": "speaker1.wav",
+      "offsetMs": 0,
+      "gainDb": 0,
+      "canvas": {
+        "width": 600,
+        "height": 800
+      },
+      "base": "demo-assets/p1.png",
+      "head": null,
+      "body": null,
+      "faceMask": null,
+      "headPivot": {
+        "x": 300,
+        "y": 300
+      },
+      "face": {
+        "mouth": {
+          "x": 245,
+          "y": 325,
+          "width": 110,
+          "height": 75,
+          "sprites": {
+            "A": "demo-assets/mouth-A.png",
+            "B": "demo-assets/mouth-B.png",
+            "C": "demo-assets/mouth-C.png",
+            "D": "demo-assets/mouth-D.png",
+            "E": "demo-assets/mouth-E.png",
+            "F": "demo-assets/mouth-F.png",
+            "X": "demo-assets/mouth-X.png"
+          }
+        },
+        "eyes": {
+          "x": 160,
+          "y": 220,
+          "width": 280,
+          "height": 90,
+          "sprites": {
+            "normal": "demo-assets/eyes-normal.png",
+            "closed": "demo-assets/eyes-closed.png",
+            "half": "demo-assets/eyes-half.png",
+            "happy": "demo-assets/eyes-happy.png",
+            "wide": "demo-assets/eyes-wide.png"
+          }
+        },
+        "eyebrows": {
+          "x": 160,
+          "y": 180,
+          "width": 280,
+          "height": 50,
+          "sprites": {
+            "normal": "demo-assets/eyebrows-normal.png",
+            "raised": "demo-assets/eyebrows-raised.png",
+            "one_raised": "demo-assets/eyebrows-one_raised.png",
+            "furrowed": "demo-assets/eyebrows-furrowed.png",
+            "relaxed": "demo-assets/eyebrows-relaxed.png"
+          }
+        }
+      }
+    },
+    "p2": {
+      "name": "Speaker 2",
+      "audio": "speaker2.wav",
+      "offsetMs": 0,
+      "gainDb": 0,
+      "canvas": {
+        "width": 600,
+        "height": 800
+      },
+      "base": "demo-assets/p2.png",
+      "head": null,
+      "body": null,
+      "faceMask": null,
+      "headPivot": {
+        "x": 300,
+        "y": 300
+      },
+      "face": {
+        "mouth": {
+          "x": 245,
+          "y": 325,
+          "width": 110,
+          "height": 75,
+          "sprites": {
+            "A": "demo-assets/mouth-A.png",
+            "B": "demo-assets/mouth-B.png",
+            "C": "demo-assets/mouth-C.png",
+            "D": "demo-assets/mouth-D.png",
+            "E": "demo-assets/mouth-E.png",
+            "F": "demo-assets/mouth-F.png",
+            "X": "demo-assets/mouth-X.png"
+          }
+        },
+        "eyes": {
+          "x": 160,
+          "y": 220,
+          "width": 280,
+          "height": 90,
+          "sprites": {
+            "normal": "demo-assets/eyes-normal.png",
+            "closed": "demo-assets/eyes-closed.png",
+            "half": "demo-assets/eyes-half.png",
+            "happy": "demo-assets/eyes-happy.png",
+            "wide": "demo-assets/eyes-wide.png"
+          }
+        },
+        "eyebrows": {
+          "x": 160,
+          "y": 180,
+          "width": 280,
+          "height": 50,
+          "sprites": {
+            "normal": "demo-assets/eyebrows-normal.png",
+            "raised": "demo-assets/eyebrows-raised.png",
+            "one_raised": "demo-assets/eyebrows-one_raised.png",
+            "furrowed": "demo-assets/eyebrows-furrowed.png",
+            "relaxed": "demo-assets/eyebrows-relaxed.png"
+          }
+        }
+      }
+    },
+    "p3": {
+      "name": "Speaker 3",
+      "audio": "speaker3.wav",
+      "offsetMs": 0,
+      "gainDb": 0,
+      "canvas": {
+        "width": 600,
+        "height": 800
+      },
+      "base": "demo-assets/p3.png",
+      "head": null,
+      "body": null,
+      "faceMask": null,
+      "headPivot": {
+        "x": 300,
+        "y": 300
+      },
+      "face": {
+        "mouth": {
+          "x": 245,
+          "y": 325,
+          "width": 110,
+          "height": 75,
+          "sprites": {
+            "A": "demo-assets/mouth-A.png",
+            "B": "demo-assets/mouth-B.png",
+            "C": "demo-assets/mouth-C.png",
+            "D": "demo-assets/mouth-D.png",
+            "E": "demo-assets/mouth-E.png",
+            "F": "demo-assets/mouth-F.png",
+            "X": "demo-assets/mouth-X.png"
+          }
+        },
+        "eyes": {
+          "x": 160,
+          "y": 220,
+          "width": 280,
+          "height": 90,
+          "sprites": {
+            "normal": "demo-assets/eyes-normal.png",
+            "closed": "demo-assets/eyes-closed.png",
+            "half": "demo-assets/eyes-half.png",
+            "happy": "demo-assets/eyes-happy.png",
+            "wide": "demo-assets/eyes-wide.png"
+          }
+        },
+        "eyebrows": {
+          "x": 160,
+          "y": 180,
+          "width": 280,
+          "height": 50,
+          "sprites": {
+            "normal": "demo-assets/eyebrows-normal.png",
+            "raised": "demo-assets/eyebrows-raised.png",
+            "one_raised": "demo-assets/eyebrows-one_raised.png",
+            "furrowed": "demo-assets/eyebrows-furrowed.png",
+            "relaxed": "demo-assets/eyebrows-relaxed.png"
+          }
+        }
+      }
+    },
+    "p4": {
+      "name": "Speaker 4",
+      "audio": "speaker4.wav",
+      "offsetMs": 0,
+      "gainDb": 0,
+      "canvas": {
+        "width": 600,
+        "height": 800
+      },
+      "base": "demo-assets/p4.png",
+      "head": null,
+      "body": null,
+      "faceMask": null,
+      "headPivot": {
+        "x": 300,
+        "y": 300
+      },
+      "face": {
+        "mouth": {
+          "x": 245,
+          "y": 325,
+          "width": 110,
+          "height": 75,
+          "sprites": {
+            "A": "demo-assets/mouth-A.png",
+            "B": "demo-assets/mouth-B.png",
+            "C": "demo-assets/mouth-C.png",
+            "D": "demo-assets/mouth-D.png",
+            "E": "demo-assets/mouth-E.png",
+            "F": "demo-assets/mouth-F.png",
+            "X": "demo-assets/mouth-X.png"
+          }
+        },
+        "eyes": {
+          "x": 160,
+          "y": 220,
+          "width": 280,
+          "height": 90,
+          "sprites": {
+            "normal": "demo-assets/eyes-normal.png",
+            "closed": "demo-assets/eyes-closed.png",
+            "half": "demo-assets/eyes-half.png",
+            "happy": "demo-assets/eyes-happy.png",
+            "wide": "demo-assets/eyes-wide.png"
+          }
+        },
+        "eyebrows": {
+          "x": 160,
+          "y": 180,
+          "width": 280,
+          "height": 50,
+          "sprites": {
+            "normal": "demo-assets/eyebrows-normal.png",
+            "raised": "demo-assets/eyebrows-raised.png",
+            "one_raised": "demo-assets/eyebrows-one_raised.png",
+            "furrowed": "demo-assets/eyebrows-furrowed.png",
+            "relaxed": "demo-assets/eyebrows-relaxed.png"
+          }
+        }
+      }
+    }
+  },
+  "audio": {
+    "masterGainDb": -6,
+    "limiter": true
+  },
+  "analysis": {
+    "chunkSec": 60,
+    "overlapSec": 1,
+    "vad": {
+      "engine": "silero",
+      "threshold": 0.5,
+      "minSpeechMs": 150,
+      "minSilenceMs": 180
+    },
+    "bleed": {
+      "enabled": false,
+      "relativeDb": -22
+    },
+    "emphasis": {
+      "enabled": true,
+      "ratio": 1.8,
+      "cooldownSec": 3
+    },
+    "emotion": {
+      "enabled": false,
+      "modelPath": "models/emotion2vec_plus_large",
+      "threshold": 0.8,
+      "windowSec": 4,
+      "minSpeechFraction": 0.6
+    },
+    "laughter": {
+      "enabled": false,
+      "modelPath": "models/yamnet",
+      "threshold": 0.5,
+      "releaseThreshold": 0.3,
+      "minDurationSec": 0.5,
+      "mergeGapSec": 0.35
+    }
+  },
+  "render": {
+    "chunkSec": 120,
+    "concurrency": 2,
+    "crf": 18,
+    "scale": 1
+  },
+  "set": {
+    "background": {
+      "path": "demo-assets/background.png",
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 1080,
+      "flipX": false,
+      "fit": "cover"
+    },
+    "chairs": {
+      "path": "demo-assets/chair.png",
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 1080,
+      "fit": "contain"
+    },
+    "avatars": {
+      "p1": {
+        "x": 90,
+        "y": 70,
+        "scale": 0.65,
+        "flipX": false,
+        "zIndex": 10
+      },
+      "p2": {
+        "x": 470,
+        "y": 70,
+        "scale": 0.65,
+        "flipX": false,
+        "zIndex": 10
+      },
+      "p3": {
+        "x": 850,
+        "y": 70,
+        "scale": 0.65,
+        "flipX": false,
+        "zIndex": 10
+      },
+      "p4": {
+        "x": 1230,
+        "y": 70,
+        "scale": 0.65,
+        "flipX": false,
+        "zIndex": 10
+      }
+    },
+    "table": {
+      "path": "demo-assets/table.png",
+      "x": 0,
+      "y": 680,
+      "width": 1920,
+      "height": 370,
+      "flipX": false,
+      "fit": "contain"
+    }
+  },
+  "camera": {
+    "maxZoom": 3.4,
+    "clampToSet": true,
+    "transitionSec": 0.65
+  },
+  "cameras": {
+    "WIDE": {
+      "centerX": 960,
+      "centerY": 540,
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "PAIR_12": {
+      "centerX": 580,
+      "centerY": 500,
+      "zoom": 2,
+      "panX": 0,
+      "panY": 0
+    },
+    "PAIR_23": {
+      "centerX": 960,
+      "centerY": 500,
+      "zoom": 2,
+      "panX": 0,
+      "panY": 0
+    },
+    "PAIR_34": {
+      "centerX": 1340,
+      "centerY": 500,
+      "zoom": 2,
+      "panX": 0,
+      "panY": 0
+    },
+    "SOLO_1": {
+      "centerX": 390,
+      "centerY": 500,
+      "zoom": 3.2,
+      "panX": 0,
+      "panY": 0
+    },
+    "SOLO_2": {
+      "centerX": 770,
+      "centerY": 500,
+      "zoom": 3.2,
+      "panX": 0,
+      "panY": 0
+    },
+    "SOLO_3": {
+      "centerX": 1150,
+      "centerY": 500,
+      "zoom": 3.2,
+      "panX": 0,
+      "panY": 0
+    },
+    "SOLO_4": {
+      "centerX": 1530,
+      "centerY": 500,
+      "zoom": 3.2,
+      "panX": 0,
+      "panY": 0
+    }
+  }
+}

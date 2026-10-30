@@ -1,0 +1,33 @@
+{
+  "$ref": "#/definitions/director",
+  "definitions": {
+    "director": {
+      "type": "object",
+      "properties": {
+        "minShotSec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "switchDelaySec": {
+          "$ref": "#/definitions/director/properties/minShotSec"
+        },
+        "overlapDelaySec": {
+          "$ref": "#/definitions/director/properties/minShotSec"
+        },
+        "stepSec": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.5
+        }
+      },
+      "required": [
+        "minShotSec",
+        "switchDelaySec",
+        "overlapDelaySec",
+        "stepSec"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

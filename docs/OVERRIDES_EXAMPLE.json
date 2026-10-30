@@ -1,0 +1,1 @@
+{"schemaVersion":1,"removeEventIds":[],"events":[{"speaker":"p2","id":"my-laugh","type":"laughing","start":13,"end":14.5,"confidence":1,"source":"manual"},{"speaker":"p1","id":"my-expression","type":"expression","expression":"skeptical","start":4,"end":6,"confidence":1,"source":"manual"}],"shots":[{"start":10,"end":13,"scene":"WIDE"}],"speech":[]}

@@ -1,0 +1,63 @@
+{
+  "$ref": "#/definitions/animation",
+  "definitions": {
+    "animation": {
+      "type": "object",
+      "properties": {
+        "talkBobPixels": {
+          "type": "number",
+          "minimum": 0
+        },
+        "laughBobPixels": {
+          "type": "number",
+          "minimum": 0
+        },
+        "emphasisPixels": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maxTiltDegrees": {
+          "type": "number",
+          "minimum": 0
+        },
+        "activeScale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "idlePixels": {
+          "type": "number",
+          "minimum": 0
+        },
+        "blinkPeriodSec": {
+          "type": "number",
+          "minimum": 1
+        },
+        "blinkDurationSec": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.5
+        },
+        "emotionEnabled": {
+          "type": "boolean"
+        },
+        "laughterEnabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "talkBobPixels",
+        "laughBobPixels",
+        "emphasisPixels",
+        "maxTiltDegrees",
+        "activeScale",
+        "idlePixels",
+        "blinkPeriodSec",
+        "blinkDurationSec",
+        "emotionEnabled",
+        "laughterEnabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
