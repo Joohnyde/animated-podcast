@@ -2,7 +2,7 @@
 
 A local Python + React/TypeScript + Remotion project that turns **four already synchronized, cleaned WAV files** and **your existing PNG artwork** into an animated MP4. No transcription, translation, word interpretation, or cloud audio uploads. Rhubarb is explicitly invoked with `-r phonetic` for Serbian and mixed-language recordings.
 
-**Updated v1.2: one horizontal row, one four-chair plate, and proportional cameras.** Camera configuration and upgrade instructions are in §5.
+**Updated v1.4: one horizontal row, one four-chair plate, and proportional cameras.** Camera configuration is in §5. **For this update start with [docs/UPGRADE_1_4.md](docs/UPGRADE_1_4.md): install instructions, no body motion, instant cuts, two-second speaker grace and calmer scene selection.**
 
 **Start here:** install the base tools (§2), run the geometric demo (§3), copy your artwork/audio (§4), align the scene (§5), then analyze and export (§7). Do not run directly inside the ZIP: right-click → **Extract All** first.
 
@@ -13,7 +13,7 @@ This is a source-code delivery, not a bundled Windows executable. Third-party pr
 ## 1. What is implemented and what was verified
 
 - Four independent speaker timelines; multiple mouths animate simultaneously.
-- One shared set: solo for one speaker, pair for two neighbors, wide for nonadjacent overlap; smooth proportional camera pans and zooms.
+- One shared set: solo for one speaker, pair for two neighbors, wide for nonadjacent overlap; instant camera cuts with proportional framing.
 - Whole-avatar motion with a flattened base, or separate body/head art with facial layers attached to the head.
 - Phonetic A–H/X mouth cues, deterministic blinks, quiet idle/listening motion, speech bob, emphasis, laughter and expression presets.
 - Optional local Silero, YAMNet and emotion2vec adapters; raw results, timestamped editable events, cached chunk analysis.
@@ -254,7 +254,7 @@ Supply the four-chair image as one transparent layer at `set.chairs`. Use a sepa
 
 ## 5. One set; configure camera pan and zoom here
 
-**Version 1.2 uses exactly one world layout.** There are no separate pair backgrounds, diagonal seams, per-scene avatars, or duplicate face rigs. Every shot is a camera crop of the same `set`. This preserves positions, furniture perspective and facial proportions.
+**Version 1.4 uses exactly one world layout.** There are no separate pair backgrounds, diagonal seams, per-scene avatars, or duplicate face rigs. Every shot is a camera crop of the same `set`. This preserves positions, furniture perspective and facial proportions.
 
 Everything is edited in **`config/project.json`**. Use a text editor such as VS Code; JSON does not allow comments or trailing commas.
 
@@ -410,14 +410,14 @@ Find the separate **`camera`** settings:
 "camera": {
   "maxZoom": 3.4,
   "clampToSet": true,
-  "transitionSec": 0.65
+  "transitionSec": 0
 }
 ```
 
 - `maxZoom` is a global ceiling. A preset requesting zoom 4 is actually capped at 3.4. Raise it only if your source art supports that detail. Zoom below 1 is rejected.
 - `clampToSet:true` prevents revealing space beyond the 1920×1080 world rectangle. Near the edge it can override your requested centering/pan. This is why an outer speaker may be slightly off-center even with the correct centerX.
 - If edge clamping interferes, shift the seating inward in the main set, use a little more zoom within your limit, or disable clamping deliberately. With `false`, centering is exact but empty space can appear outside the background. The background must cover the whole world for edge protection to be useful.
-- `transitionSec:0.65` smoothly pans/zooms from the previous framing to the next over 0.65 seconds. Try 0.4 for quicker moves or 0.9 for slower ones. Set **0** for hard cuts.
+- `transitionSec:0` (new default) cuts instantly between camera presets. Values above 0 enable smooth pan/zoom again.
 - An interruption during a camera move starts the next move from the actual in-flight position. Camera position is derived from absolute timestamps, so sample renders and resumed chunks do not restart a pan.
 - Forced scene preview jumps straight to the preset for easy alignment. Use `AUTO` to watch animated camera direction.
 
@@ -469,7 +469,7 @@ Recommended sequence:
 5. Stop Studio with Ctrl+C, save configuration edits, and rerun `preview:layout` to apply them. Studio prop edits alone are temporary; browser refresh alone does not reload prepared project JSON.
 6. Analyze your audio, then run normal preview with `forcedScene:AUTO` to inspect camera motion and all mouth shapes.
 
-If movement distracts during alignment, temporarily set `talkBobPixels`, `idlePixels`, `laughBobPixels`, `emphasisPixels` to 0 and `activeScale` to 1 in `config/animation.json`. Restore afterward. Don't move individual face layers to compensate for camera framing.
+Set `motionEnabled:false` in `config/animation.json` to disable all body movement (the included default). Facial animation stays active. Alternatively set `talkBobPixels`, `idlePixels`, `laughBobPixels`, `emphasisPixels` to 0 and `activeScale` to 1 in `config/animation.json`. Restore afterward. Don't move individual face layers to compensate for camera framing.
 
 ### 5.7 Director behavior and upgrade from v1.0/v1.1
 
@@ -480,9 +480,9 @@ If movement distracts during alignment, temporarily set `talkBobPixels`, `idlePi
 | p2+p3 | PAIR_23 |
 | p3+p4 | PAIR_34 |
 | p1+p3, p1+p4, p2+p4, any three, all four | WIDE |
-| Nobody | Hold the current framing; a new session begins WIDE |
+| Nobody | Hold current framing indefinitely |
 
-The old 14-second monologue prerequisite and solo cooldown are removed. Short interjections are still filtered by `config/director.json`: normal switch delay 0.75 s, overlap delay 0.5 s, normal minimum hold 3.8 s. A sustained overlap can exit a solo before its minimum hold to reveal the participants. These delays prevent rapid pans for every tiny backchannel; the target does not change instantly on each syllable.
+The director retains each speaker for `inactivityHoldSec:2` after their last speech. Silence freezes the current shot. A solo needs 1.2 seconds of target confirmation and at least 2 seconds of genuine speech remaining before the next interruption. Minimum shot hold is 3 seconds, with a confirmed new participant allowed to broaden the view earlier. Pair changes confirm for .6 seconds and wide changes for .4 seconds. See docs/UPGRADE_1_4.md for every parameter and examples.
 
 **Upgrading an existing extracted project:** back up your folder, then extract this ZIP to a new folder. Copy your existing `public/assets/avatars`, `public/sessions/<id>`, `data/<id>` (especially overrides) and `public/generated/<id>/mix.flac`. Reuse your `.venv`/installed tools where appropriate, or follow installation again. Copy your customized **`speakers`** values from old project.json, plus analysis/audio preferences, into the new project.json. Do not replace the whole new file with the old one: the new layout is schemaVersion **3** with `set`, `camera`, `cameras`; old `scenes` layouts are gone. The former `chairAsset` plus `chairs:[]` configuration is replaced by one `set.chairs` object. Add the new `PAIR_23` camera. Old project configs are rejected instead of silently duplicating your four-chair plate. Keep the new director settings. Old scene-placement values are not automatically convertible to a coherent shared world.
 
@@ -517,23 +517,27 @@ Emotions are conservative suggestions from vocal acoustics, not claims about gen
 
 | File / setting | Default | Effect |
 |---|---:|---|
-| `animation.json` → `talkBobPixels` | 3 | Speech head/whole-avatar bob |
-| `laughBobPixels` | 6 | Laugh bounce |
-| `emphasisPixels` | 6 | Brief accent nod/hop |
-| `maxTiltDegrees` | 2 | Subtle rotation bound factor |
-| `activeScale` | 1.025 | Gentle speaking emphasis |
-| `idlePixels` | 1 | Quiet idle motion |
+| `animation.json` → `motionEnabled` | false | Disable all procedural body movement |
+| `animation.json` → `talkBobPixels` | 0 | Speech head/whole-avatar bob |
+| `laughBobPixels` | 0 | Laugh bounce |
+| `emphasisPixels` | 0 | Brief accent nod/hop |
+| `maxTiltDegrees` | 0 | Subtle rotation bound factor |
+| `activeScale` | 1 | Gentle speaking emphasis |
+| `idlePixels` | 0 | Quiet idle motion |
 | `blinkPeriodSec` | 4.6 | Seeded per-speaker timing variation |
 | `project.json` → `analysis.emphasis.ratio` | 1.8 | Relative energy threshold; raise to reduce accents |
 | `analysis.emphasis.cooldownSec` | 3 | Minimum gap between accent events |
 | `analysis.laughter.threshold` | 0.5 | Raise to reduce false laughs |
 | `analysis.laughter.releaseThreshold` | 0.3 | Lower threshold to end an event |
 | `analysis.vad.threshold` | 0.5 | Silero threshold; raise to reduce false speech |
-| `director.json` → `minShotSec` | 3.8 | Normal minimum camera hold |
-| `switchDelaySec` | 0.75 | New side must persist |
-| `overlapDelaySec` | 0.5 | Cross-side overlap must persist |
-| `project.json` → `camera.transitionSec` | 0.65 | Smooth pan/zoom duration; 0 for cuts |
-| `camera.maxZoom` | 3.4 | Uniform zoom ceiling |
+| `director.json` → `inactivityHoldSec` | 2 | Keep speaker active after last speech ends |
+| `soloConfirmSec` | 1.2 | Confirm a solo target |
+| `soloMinRemainingSpeechSec` | 2 | Required genuine upcoming speech before an interruption |
+| `minShotSec` | 3 | Minimum shot hold before narrowing |
+| `switchDelaySec` | 0.6 | Adjacent-pair target confirmation |
+| `overlapDelaySec` | 0.4 | Wide-target confirmation |
+| `project.json` → `camera.transitionSec` | 0 | Instant cuts |
+| `camera.maxZoom` | 4 | Uniform zoom ceiling |
 
 Detection settings require `analyze` again; motion, camera, position and display switches need only a new preview/render. Cached analysis is keyed on source contents, analysis configuration, source code, package versions and local model file metadata. `--force` bypasses it. A recording-wide median speech-energy baseline is used; Auphonic compression may reduce emphasis variation.
 

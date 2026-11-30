@@ -1,6 +1,9 @@
 {
-  "minShotSec": 3.8,
-  "switchDelaySec": 0.75,
-  "overlapDelaySec": 0.5,
+  "inactivityHoldSec": 2,
+  "soloConfirmSec": 1.2,
+  "soloMinRemainingSpeechSec": 2,
+  "minShotSec": 3,
+  "switchDelaySec": 0.6,
+  "overlapDelaySec": 0.4,
   "stepSec": 0.1
 }

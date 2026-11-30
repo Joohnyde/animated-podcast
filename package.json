@@ -1,6 +1,6 @@
 {
   "name": "animated-podcast",
-  "version": "1.2.0",
+  "version": "1.4.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -18,7 +18,8 @@
     "test": "node --import tsx --test tests/*.test.ts && tsc --noEmit",
     "test:python": "node scripts/cli.mjs test:python",
     "test:smoke": "node scripts/cli.mjs smoke",
-    "preview:layout": "node scripts/cli.mjs preview:layout"
+    "preview:layout": "node scripts/cli.mjs preview:layout",
+    "director:report": "node scripts/cli.mjs director:report"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.539",

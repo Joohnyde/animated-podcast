@@ -358,7 +358,7 @@
   "camera": {
     "maxZoom": 3.4,
     "clampToSet": true,
-    "transitionSec": 0.65
+    "transitionSec": 0
   },
   "cameras": {
     "WIDE": {

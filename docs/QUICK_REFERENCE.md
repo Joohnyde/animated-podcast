@@ -1,4 +1,4 @@
-# Daily commands and placement (v1.2)
+# Daily commands and placement (v1.4)
 
 After installation, copy background.png, table.png, chair.png into public/assets/.
 Keep the existing avatars/p1 through p4 folders.
@@ -22,7 +22,7 @@ All placement/camera settings: config/project.json.
 - Center camera: centerX/centerY = world point to aim at.
 - Fine pan: panX/panY = output-content pixel offset; +X right, +Y down.
 - Zoom: zoom = uniform magnification. Start pairs ~2.05, solos ~2.5.
-- Ceiling: camera.maxZoom = 3.4. Transition: camera.transitionSec = 0.65 (0 = cuts).
+- Ceiling: camera.maxZoom = 4. Transition: camera.transitionSec = 0 (0 = cuts).
 - Edge protection: camera.clampToSet = true; may shift off-edge centering.
 - Face anchors: speakers.pN.face.mouth/eyes/eyebrows. Configure ONCE; NEVER rescale for different shots.
 - Disable emotions: analysis.emotion.enabled=false. Restart preview/render.
@@ -31,3 +31,9 @@ All placement/camera settings: config/project.json.
 
 One uniform parent transform moves/scales the whole set and every facial layer.
 The layout preview needs artwork only, no audio analysis. See README §5 for examples and upgrade steps.
+
+- Disable all body motion: config/animation.json → motionEnabled=false.
+- Diagnose camera: npm run director:report -- --session day01-session01
+- See UPGRADE_1_4.md before applying this update.
+
+Camera pacing: config/director.json → inactivityHoldSec=2, soloConfirmSec=1.2, soloMinRemainingSpeechSec=2, minShotSec=3. Silence holds the current scene.

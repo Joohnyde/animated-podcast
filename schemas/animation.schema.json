@@ -4,6 +4,9 @@
     "animation": {
       "type": "object",
       "properties": {
+        "motionEnabled": {
+          "type": "boolean"
+        },
         "talkBobPixels": {
           "type": "number",
           "minimum": 0

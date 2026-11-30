@@ -21,7 +21,7 @@ export function resolveState(t:Timeline,p:Id,time:number,c:Animation){
  const laughing=lw*Math.sin((time-(laugh?.start??0))*18)*c.laughBobPixels;
  const emphasis=-ew*Math.sin(Math.PI*Math.min(1,(time-(emph?.start??0))/.5))*c.emphasisPixels;
  const listening=!talk&&idsTalking(t,time)?Math.pow(Math.max(0,Math.sin(time*.65+seed)),18)*1.5:0;
- return {talk,mouth,eyes,brows,expression,blink,y:base+talking+laughing+emphasis+listening,rotation:Math.sin(time*2+seed)*c.maxTiltDegrees*(talk?.4:.12)+lw*1.2,scale:1+(c.activeScale-1)*Math.min(1,e)*talkWeight};
+ return {talk,mouth,eyes,brows,expression,blink,y:c.motionEnabled===false?0:base+talking+laughing+emphasis+listening,rotation:c.motionEnabled===false?0:Math.sin(time*2+seed)*c.maxTiltDegrees*(talk?.4:.12)+lw*1.2,scale:c.motionEnabled===false?1:1+(c.activeScale-1)*Math.min(1,e)*talkWeight};
 }
 function idsTalking(t:Timeline,time:number){return Object.values(t.speakers).some(x=>at(x.speech,time));}
 export function sprite(s:Record<string,string>,key:string,kind:string){return s[key]??(kind==='mouth'?(key==='G'?s.F:key==='H'?s.C:key==='laugh'?s.D:key==='smile'?s.X:undefined)??s.X??s.A:s.normal);}

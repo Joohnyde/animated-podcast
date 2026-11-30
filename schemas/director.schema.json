@@ -4,15 +4,29 @@
     "director": {
       "type": "object",
       "properties": {
+        "inactivityHoldSec": {
+          "type": "number",
+          "minimum": 0
+        },
+        "soloConfirmSec": {
+          "type": "number",
+          "minimum": 0
+        },
+        "soloMinRemainingSpeechSec": {
+          "type": "number",
+          "minimum": 0
+        },
         "minShotSec": {
           "type": "number",
-          "exclusiveMinimum": 0
+          "minimum": 0
         },
         "switchDelaySec": {
-          "$ref": "#/definitions/director/properties/minShotSec"
+          "type": "number",
+          "minimum": 0
         },
         "overlapDelaySec": {
-          "$ref": "#/definitions/director/properties/minShotSec"
+          "type": "number",
+          "minimum": 0
         },
         "stepSec": {
           "type": "number",

@@ -1,6 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 import {cameraTransform,cameraAt,projectPoint} from '../src/camera';import {projectSchema} from '../src/config-schema';import {overridesSchema,type Project,type Shot,type Timeline} from '../src/model';import {sliceTimeline} from '../src/timeline';
-const project=()=>JSON.parse(fs.readFileSync('config/project.json','utf8')) as Project;
+const project=()=>JSON.parse(fs.readFileSync('tests/fixtures/project-camera.json','utf8')) as Project;
 const shots:Shot[]=[{start:0,end:5,scene:'WIDE'},{start:5,end:10,scene:'SOLO_1'},{start:10,end:20,scene:'PAIR_34'}];
 const near=(a:number,b:number)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
 test('all camera presets scale face distances equally on X and Y',()=>{const c=project();for(const p of Object.values(c.cameras)){const m=cameraTransform(p,c.camera);const a=projectPoint({x:300,y:220},m),b=projectPoint({x:410,y:295},m);near(b.x-a.x,110*m.scale);near(b.y-a.y,75*m.scale);near((b.x-a.x)/(b.y-a.y),110/75);}});

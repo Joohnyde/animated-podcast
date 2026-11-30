@@ -5,10 +5,7 @@ import {ids,type Props,type Layer} from './model';
 import {cameraAt} from './camera';
 const canvas={position:'absolute' as const,width:1920,height:1080,left:0,top:0};
 function Plate({layer,z}:{layer:Layer;z:number}){
- return <Img
-  src={staticFile(layer.path)}
-  style={{position:'absolute',left:layer.x,top:layer.y,width:layer.width,height:layer.height,objectFit:layer.fit??'contain',transform:layer.flipX?'scaleX(-1)':undefined,zIndex:z}}
- />;
+ return <Img src={staticFile(layer.path)} style={{position:'absolute',left:layer.x,top:layer.y,width:layer.width,height:layer.height,objectFit:layer.fit??'contain',transform:layer.flipX?'scaleX(-1)':undefined,zIndex:z}}/>;
 }
 /** One permanent set. The only shot-dependent transform belongs to its parent. */
 export function Scene({props,time}:{props:Props;time:number;scene?:string}){

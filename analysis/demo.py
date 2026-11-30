@@ -6,7 +6,7 @@ import numpy as np
 from pipeline import write,mix
 
 def make_demo():
-    c=json.loads(Path('config/project.json').read_text());c['defaultSession']='demo';c['analysis']['emotion']['enabled']=False;c['analysis']['laughter']['enabled']=False
+    c=json.loads(Path('config/demo.json').read_text());c['defaultSession']='demo';c['analysis']['emotion']['enabled']=False;c['analysis']['laughter']['enabled']=False
     root=Path('public/demo-assets');root.mkdir(exist_ok=True)
     def save(name,size,draw,bg=(0,0,0,0)):
         im=Image.new('RGBA',size,bg);draw(ImageDraw.Draw(im));im.save(root/name);return 'demo-assets/'+name

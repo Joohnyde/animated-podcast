@@ -1,6 +1,6 @@
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
 
-> animated-podcast@1.2.0 test:python
+> animated-podcast@1.4.0 test:python
 > node scripts/cli.mjs test:python
 
 test_boundary (test_analysis.AnalysisTests.test_boundary) ... ok
@@ -15,6 +15,6 @@ test_audio_mux_contains_aac_and_duration (test_media.MediaTests.test_audio_mux_c
 test_positive_negative_offsets_and_stereo_mix (test_media.MediaTests.test_positive_negative_offsets_and_stereo_mix) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.354s
+Ran 10 tests in 0.814s
 
 OK

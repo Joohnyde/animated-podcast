@@ -18,8 +18,8 @@ export type Speaker={name:string;audio:string;offsetMs:number;gainDb:number;canv
 export type CameraPreset={centerX:number;centerY:number;zoom:number;panX:number;panY:number};
 export type SetLayout={background:Layer;chairs:Layer;avatars:Record<Id,Placement>;table:Layer};
 export type Project={schemaVersion:3;defaultSession:string;fps:number;width:number;height:number;speakers:Record<Id,Speaker>;set:SetLayout;cameras:Record<typeof sceneNames[number],CameraPreset>;camera:{maxZoom:number;clampToSet:boolean;transitionSec:number};analysis:any;audio:any;render:any;rhubarb:string;ffmpeg:string;ffprobe:string};
-export type Animation={talkBobPixels:number;laughBobPixels:number;emphasisPixels:number;maxTiltDegrees:number;activeScale:number;idlePixels:number;blinkPeriodSec:number;blinkDurationSec:number;emotionEnabled:boolean;laughterEnabled:boolean};
-export type Director={minShotSec:number;switchDelaySec:number;overlapDelaySec:number;stepSec:number};
+export type Animation={motionEnabled?:boolean;talkBobPixels:number;laughBobPixels:number;emphasisPixels:number;maxTiltDegrees:number;activeScale:number;idlePixels:number;blinkPeriodSec:number;blinkDurationSec:number;emotionEnabled:boolean;laughterEnabled:boolean};
+export type Director={inactivityHoldSec?:number;soloConfirmSec?:number;soloMinRemainingSpeechSec?:number;minShotSec:number;switchDelaySec:number;overlapDelaySec:number;stepSec:number};
 export type Props={project:Project;animation:Animation;timeline:Timeline;startSec:number;durationSec:number;mixPath:string;forcedScene:string;debug:boolean};
 export function validateTimeline(value:unknown){
  const t=timelineSchema.parse(value);

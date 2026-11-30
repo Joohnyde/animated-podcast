@@ -1,12 +1,13 @@
 {
-  "talkBobPixels": 3,
-  "laughBobPixels": 6,
-  "emphasisPixels": 6,
-  "maxTiltDegrees": 2,
-  "activeScale": 1.025,
-  "idlePixels": 1,
+  "talkBobPixels": 0,
+  "laughBobPixels": 0,
+  "emphasisPixels": 0,
+  "maxTiltDegrees": 0,
+  "activeScale": 1,
+  "idlePixels": 0,
   "blinkPeriodSec": 4.6,
   "blinkDurationSec": 0.14,
   "emotionEnabled": true,
-  "laughterEnabled": true
+  "laughterEnabled": true,
+  "motionEnabled": false
 }

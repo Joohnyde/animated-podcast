@@ -1,7 +1,8 @@
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {spawnSync} from 'node:child_process';
 import {ids,sceneNames,validateTimeline,overridesSchema,type Project,type Props,type Timeline} from '../src/model';
 import {projectSchema,animationSchema,directorSchema} from '../src/config-schema';
-import {applyOverrides,overrideShots,sliceTimeline} from '../src/timeline';import {schedule} from '../src/director';
+import {applyOverrides,overrideShots,sliceTimeline} from '../src/timeline';import {schedule,activityMask,sceneMask,recentActivityMask,recentSpeech} from '../src/director';
+import {at} from '../src/timeline';
 const [command,...args]=process.argv.slice(2);const flag=(s:string)=>args.includes('--'+s);const opt=(s:string,fallback?:string)=>{const i=args.indexOf('--'+s);return i<0?fallback:args[i+1];};
 const read=(p:string)=>JSON.parse(fs.readFileSync(p,'utf8'));const write=(p:string,v:unknown)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,JSON.stringify(v,null,2)+'\n');};
 const base=read('config/project.json');let session=opt('session',base.defaultSession)!;
@@ -70,6 +71,21 @@ async function main(){
  console.log('Node',process.version,'Python',python());run(python(),['--version']);run(base.ffmpeg,['-version'],true);run(base.ffprobe,['-version'],true);run(python(),['-c','import numpy,soundfile,PIL,jsonschema; print("Base Python packages OK")']);
  const rh=process.env.RHUBARB_PATH??base.rhubarb;try{console.log(run(rh,['--version'],true));}catch(e){if(!flag('demo'))throw e;console.log('Rhubarb absent: demo-only checks requested');}
  if(!flag('demo'))run(python(),['-c','from silero_vad import load_silero_vad; load_silero_vad(onnx=True); print("Silero OK")']);console.log('Checks complete. Emotion/laughter status is reported during analyze.');break;}
+ case 'director:report':{
+ const c=project(),t=prepared(c),o=overridesSchema.parse(read(`data/${session}/overrides.json`));
+ const dc=read('config/director.json'),recentSpans=recentSpeech(t,dc.inactivityHoldSec??2);
+ const times=[...new Set([0,t.durationSec,...ids.flatMap(p=>[...t.speakers[p].speech,...recentSpans[p]].flatMap(s=>[s.start,s.end])),...t.shots.flatMap(s=>[s.start,s.end])])].sort((a,b)=>a-b);
+ const rows=['startSec,endSec,speakingNow,recentlyActive,camera,status'];
+ for(let i=0;i<times.length-1;i++){
+  const time=times[i],mask=activityMask(t,time),shot=at(t.shots,time)!;
+  const manual=o.shots.some(s=>s.start<=time&&time<s.end);
+  const recent=recentActivityMask(t,time,dc.inactivityHoldSec??2);
+  rows.push([time,times[i+1],ids.filter((_,j)=>mask&(1<<j)).join('+')||'silence',ids.filter((_,j)=>recent&(1<<j)).join('+')||'none',shot.scene,manual?'MANUAL_OVERRIDE':!mask?'SILENCE_HOLD':(mask&~sceneMask(shot.scene))!==0?'CONFIRMING_NEW_SPEAKER':'auto'].join(','));
+ }
+ const dest=`data/${session}/camera-report.csv`;fs.writeFileSync(dest,rows.join('\n')+'\n');
+ for(const id of ids)console.log(`${id}: ${c.speakers[id].name} <- ${c.speakers[id].audio}, offset ${c.speakers[id].offsetMs} ms`);
+ console.log(`Saved ${dest}. speakingNow is resolved VAD; recentlyActive includes the configured grace period. Manual camera overrides: ${o.shots.length}.`);
+ console.log('Verify each WAV contains the person shown by its avatar. Check session.json overrides and forcedScene=AUTO. Wrong VAD requires speech corrections or reanalysis; a scheduler cannot identify bleed from timing alone.');break;}
  case 'assets:validate':validateProject(project());assetCheck();break;
  case 'analyze':validateProject(project());py('analysis/pipeline.py',['--session',session,...(flag('force')?['--force']:[])]);{const c=project();prepared(c);}break;
  case 'models:download':py('analysis/download_models.py',args);break;
